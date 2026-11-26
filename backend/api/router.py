@@ -1,6 +1,7 @@
 """HTTP JSON API request router with role authorization and async judge dispatch."""
 
 from copy import deepcopy
+import os
 import threading
 import time
 from typing import Any, Dict, List, Optional, Tuple
@@ -420,12 +421,16 @@ class ApiRouter:
         }
         self.storage.create_submission(submission)
 
-        worker = threading.Thread(
-            target=self._run_judge_background,
-            args=(submission_id, problem, all_tests, code),
-            daemon=True,
-        )
-        worker.start()
+        if os.environ.get("VERCEL") == "1":
+            self._run_judge_background(submission_id, problem, all_tests, code)
+            submission = self.storage.get_submission(submission_id) or submission
+        else:
+            worker = threading.Thread(
+                target=self._run_judge_background,
+                args=(submission_id, problem, all_tests, code),
+                daemon=True,
+            )
+            worker.start()
 
         response_sub = (
             submission
