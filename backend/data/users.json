@@ -1,0 +1,23 @@
+[
+  {
+    "id": "inst_1",
+    "name": "Prof. Maya Lin",
+    "email": "maya.lin@codejudge.edu",
+    "role": "INSTRUCTOR",
+    "section": "CS-101 Algorithms"
+  },
+  {
+    "id": "stud_1",
+    "name": "Alex Rivera",
+    "email": "alex.rivera@codejudge.edu",
+    "role": "STUDENT",
+    "section": "CS-101 Section A"
+  },
+  {
+    "id": "stud_2",
+    "name": "Priya Nair",
+    "email": "priya.nair@codejudge.edu",
+    "role": "STUDENT",
+    "section": "CS-101 Section B"
+  }
+]

@@ -1,0 +1,418 @@
+[
+  {
+    "id": "sub_demo_acc",
+    "student_id": "stud_1",
+    "student_name": "Alex Rivera",
+    "problem_id": "prob_two_sum",
+    "problem_title": "Two Sum",
+    "code": "def two_sum(nums, target):\n    seen = {}\n    for idx, val in enumerate(nums):\n        need = target - val\n        if need in seen:\n            return [seen[need], idx]\n        seen[val] = idx\n",
+    "submitted_at": "2026-10-15T14:10:00Z",
+    "verdict": "Accepted",
+    "execution_time_ms": 42.5,
+    "passed_count": 5,
+    "total_count": 5,
+    "error_message": "",
+    "summary_message": "Accepted: All 5 test cases passed.",
+    "test_results": [
+      {
+        "test_index": 1,
+        "test_type": "sample",
+        "passed": true,
+        "verdict": "Accepted",
+        "execution_time_ms": 8.4,
+        "input_args": [
+          [
+            2,
+            7,
+            11,
+            15
+          ],
+          9
+        ],
+        "expected_output": [
+          0,
+          1
+        ],
+        "actual_output": [
+          0,
+          1
+        ],
+        "stdout": "",
+        "stderr": "",
+        "error": ""
+      },
+      {
+        "test_index": 2,
+        "test_type": "sample",
+        "passed": true,
+        "verdict": "Accepted",
+        "execution_time_ms": 8.1,
+        "input_args": [
+          [
+            3,
+            2,
+            4
+          ],
+          6
+        ],
+        "expected_output": [
+          1,
+          2
+        ],
+        "actual_output": [
+          1,
+          2
+        ],
+        "stdout": "",
+        "stderr": "",
+        "error": ""
+      },
+      {
+        "test_index": 3,
+        "test_type": "hidden",
+        "passed": true,
+        "verdict": "Accepted",
+        "execution_time_ms": 8.5,
+        "input_args": [
+          [
+            3,
+            3
+          ],
+          6
+        ],
+        "expected_output": [
+          0,
+          1
+        ],
+        "actual_output": [
+          0,
+          1
+        ],
+        "stdout": "",
+        "stderr": "",
+        "error": ""
+      },
+      {
+        "test_index": 4,
+        "test_type": "hidden",
+        "passed": true,
+        "verdict": "Accepted",
+        "execution_time_ms": 8.7,
+        "input_args": [
+          [
+            -3,
+            4,
+            3,
+            90
+          ],
+          0
+        ],
+        "expected_output": [
+          0,
+          2
+        ],
+        "actual_output": [
+          0,
+          2
+        ],
+        "stdout": "",
+        "stderr": "",
+        "error": ""
+      },
+      {
+        "test_index": 5,
+        "test_type": "hidden",
+        "passed": true,
+        "verdict": "Accepted",
+        "execution_time_ms": 8.8,
+        "input_args": [
+          [
+            1,
+            5,
+            8,
+            12,
+            20,
+            35
+          ],
+          47
+        ],
+        "expected_output": [
+          3,
+          5
+        ],
+        "actual_output": [
+          3,
+          5
+        ],
+        "stdout": "",
+        "stderr": "",
+        "error": ""
+      }
+    ]
+  },
+  {
+    "id": "sub_demo_wa",
+    "student_id": "stud_1",
+    "student_name": "Alex Rivera",
+    "problem_id": "prob_palindrome_check",
+    "problem_title": "Palindrome Check",
+    "code": "def is_palindrome(s):\n    # Forgot to strip non-alphanumeric characters\n    cleaned = s.lower()\n    return cleaned == cleaned[::-1]\n",
+    "submitted_at": "2026-10-15T14:22:00Z",
+    "verdict": "Wrong Answer",
+    "execution_time_ms": 38.2,
+    "passed_count": 2,
+    "total_count": 5,
+    "error_message": "At root: expected True, got False.",
+    "summary_message": "Wrong Answer on test 1 of 5.",
+    "test_results": [
+      {
+        "test_index": 1,
+        "test_type": "sample",
+        "passed": false,
+        "verdict": "Wrong Answer",
+        "execution_time_ms": 7.4,
+        "input_args": [
+          "A man, a plan, a canal: Panama"
+        ],
+        "expected_output": true,
+        "actual_output": false,
+        "stdout": "",
+        "stderr": "",
+        "error": "At root: expected True, got False."
+      },
+      {
+        "test_index": 2,
+        "test_type": "sample",
+        "passed": true,
+        "verdict": "Accepted",
+        "execution_time_ms": 7.5,
+        "input_args": [
+          "race a car"
+        ],
+        "expected_output": false,
+        "actual_output": false,
+        "stdout": "",
+        "stderr": "",
+        "error": ""
+      },
+      {
+        "test_index": 3,
+        "test_type": "hidden",
+        "passed": true,
+        "verdict": "Accepted",
+        "execution_time_ms": 7.6,
+        "input_args": [
+          " "
+        ],
+        "expected_output": true,
+        "actual_output": true,
+        "stdout": "",
+        "stderr": "",
+        "error": ""
+      },
+      {
+        "test_index": 4,
+        "test_type": "hidden",
+        "passed": false,
+        "verdict": "Wrong Answer",
+        "execution_time_ms": 7.9,
+        "input_args": [
+          "0P"
+        ],
+        "expected_output": false,
+        "actual_output": true,
+        "stdout": "",
+        "stderr": "",
+        "error": "At root: expected False, got True."
+      },
+      {
+        "test_index": 5,
+        "test_type": "hidden",
+        "passed": true,
+        "verdict": "Accepted",
+        "execution_time_ms": 7.8,
+        "input_args": [
+          "12321"
+        ],
+        "expected_output": true,
+        "actual_output": true,
+        "stdout": "",
+        "stderr": "",
+        "error": ""
+      }
+    ]
+  },
+  {
+    "id": "sub_demo_re",
+    "student_id": "stud_1",
+    "student_name": "Alex Rivera",
+    "problem_id": "prob_max_in_list",
+    "problem_title": "Maximum Number in List",
+    "code": "def find_max(nums):\n    # Fails on empty list\n    best = nums[0]\n    for x in nums:\n        if x > best:\n            best = x\n    return best\n",
+    "submitted_at": "2026-10-15T14:35:00Z",
+    "verdict": "Runtime Error",
+    "execution_time_ms": 31.4,
+    "passed_count": 4,
+    "total_count": 5,
+    "error_message": "IndexError: list index out of range",
+    "summary_message": "Runtime Error on test 2 of 5.",
+    "test_results": [
+      {
+        "test_index": 1,
+        "test_type": "sample",
+        "passed": true,
+        "verdict": "Accepted",
+        "execution_time_ms": 6.1,
+        "input_args": [
+          [
+            4,
+            1,
+            9,
+            2,
+            7
+          ]
+        ],
+        "expected_output": 9,
+        "actual_output": 9,
+        "stdout": "",
+        "stderr": "",
+        "error": ""
+      },
+      {
+        "test_index": 2,
+        "test_type": "sample",
+        "passed": false,
+        "verdict": "Runtime Error",
+        "execution_time_ms": 6.8,
+        "input_args": [
+          []
+        ],
+        "expected_output": null,
+        "actual_output": null,
+        "stdout": "",
+        "stderr": "IndexError: list index out of range",
+        "error": "IndexError: list index out of range"
+      },
+      {
+        "test_index": 3,
+        "test_type": "hidden",
+        "passed": true,
+        "verdict": "Accepted",
+        "execution_time_ms": 6.2,
+        "input_args": [
+          [
+            -10,
+            -3,
+            -50,
+            -1
+          ]
+        ],
+        "expected_output": -1,
+        "actual_output": -1,
+        "stdout": "",
+        "stderr": "",
+        "error": ""
+      },
+      {
+        "test_index": 4,
+        "test_type": "hidden",
+        "passed": true,
+        "verdict": "Accepted",
+        "execution_time_ms": 6.1,
+        "input_args": [
+          [
+            42
+          ]
+        ],
+        "expected_output": 42,
+        "actual_output": 42,
+        "stdout": "",
+        "stderr": "",
+        "error": ""
+      },
+      {
+        "test_index": 5,
+        "test_type": "hidden",
+        "passed": true,
+        "verdict": "Accepted",
+        "execution_time_ms": 6.2,
+        "input_args": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "expected_output": 0,
+        "actual_output": 0,
+        "stdout": "",
+        "stderr": "",
+        "error": ""
+      }
+    ]
+  },
+  {
+    "id": "sub_demo_se",
+    "student_id": "stud_1",
+    "student_name": "Alex Rivera",
+    "problem_id": "prob_reverse_string",
+    "problem_title": "Reverse String",
+    "code": "def reverse_string(s)\n    return s[::-1]\n",
+    "submitted_at": "2026-10-15T14:40:00Z",
+    "verdict": "Syntax Error",
+    "execution_time_ms": 0.0,
+    "passed_count": 0,
+    "total_count": 5,
+    "error_message": "SyntaxError: expected ':' (line 1)",
+    "summary_message": "Syntax Error on line 1: expected ':'",
+    "test_results": []
+  },
+  {
+    "id": "sub_demo_tle",
+    "student_id": "stud_1",
+    "student_name": "Alex Rivera",
+    "problem_id": "prob_fibonacci",
+    "problem_title": "Fibonacci Number",
+    "code": "def fibonacci(n):\n    while True:\n        pass\n",
+    "submitted_at": "2026-10-15T14:52:00Z",
+    "verdict": "Time Limit Exceeded",
+    "execution_time_ms": 1500.0,
+    "passed_count": 0,
+    "total_count": 5,
+    "error_message": "Execution exceeded the 1.50s time limit.",
+    "summary_message": "Time Limit Exceeded on test 1 of 5.",
+    "test_results": [
+      {
+        "test_index": 1,
+        "test_type": "sample",
+        "passed": false,
+        "verdict": "Time Limit Exceeded",
+        "execution_time_ms": 1500.0,
+        "input_args": [
+          6
+        ],
+        "expected_output": 8,
+        "actual_output": null,
+        "stdout": "",
+        "stderr": "",
+        "error": "Execution exceeded the 1.50s time limit."
+      }
+    ]
+  },
+  {
+    "id": "sub_demo_stud2",
+    "student_id": "stud_2",
+    "student_name": "Priya Nair",
+    "problem_id": "prob_factorial",
+    "problem_title": "Factorial",
+    "code": "def factorial(n):\n    res = 1\n    for i in range(2, n + 1):\n        res *= i\n    return res\n",
+    "submitted_at": "2026-10-15T15:05:00Z",
+    "verdict": "Accepted",
+    "execution_time_ms": 34.1,
+    "passed_count": 5,
+    "total_count": 5,
+    "error_message": "",
+    "summary_message": "Accepted: All 5 test cases passed.",
+    "test_results": []
+  }
+]

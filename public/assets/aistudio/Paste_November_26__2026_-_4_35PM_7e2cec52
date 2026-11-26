@@ -1,0 +1,1221 @@
+
+PROJECT: CodeJudge Engine – CodeJudge Lite with Mobile Companion
+
+Act as a senior full-stack software engineer, Python developer, frontend engineer, mobile developer, QA engineer, and technical architect.
+
+Build a COMPLETE, WORKING CodeJudge Engine project strictly according to the CodeJudge Engine PRD.
+
+IMPORTANT:
+Do not build a different project.
+Do not replace the PRD technologies with unnecessary frameworks.
+Do not omit any major feature.
+Do not provide only a design, explanation, prototype, or sample code.
+Actually create the complete source code, frontend, backend, judge engine, mobile app, tests, sample data, documentation, and run instructions.
+
+==================================================
+1. PROJECT OBJECTIVE
+==================================================
+
+Build CodeJudge Engine, a lightweight online coding judge system for instructors and students.
+
+Instructors must be able to:
+- Create programming problems.
+- Edit and manage problems.
+- Write problem statements using Markdown.
+- Define function names.
+- Set execution time limits.
+- Create sample test cases.
+- Create hidden test cases.
+- Review student submissions.
+- View submission results and test results.
+
+Students must be able to:
+- View programming problems.
+- Read problem descriptions.
+- View sample inputs and outputs.
+- Write Python solutions.
+- Submit their solutions.
+- View submission status.
+- See verdicts and execution information.
+- View their previous submissions.
+- Track their progress.
+
+The mobile companion must allow students to:
+- Browse problems.
+- Read Markdown problem statements.
+- View submission results.
+- Track live submission status.
+- See pass/fail badges.
+- Refresh results.
+- Swipe between problems where applicable.
+
+==================================================
+2. TECHNOLOGY STACK — FOLLOW THE PRD
+==================================================
+
+Use the following technologies exactly as the project foundation.
+
+BACKEND:
+- Python 3
+- Python standard library
+- http.server
+- subprocess
+- json
+- tempfile
+- argparse
+- time
+- threading where required
+- unittest or pytest for tests
+
+Do not use FastAPI, Flask, Django, Node.js backend, or unnecessary frameworks.
+
+FRONTEND:
+- HTML5
+- CSS3
+- Vanilla JavaScript
+- Bootstrap 5
+- Fetch API
+- Responsive design
+
+Do not use React, Vue, Angular, or another frontend framework for the web application.
+
+STORAGE:
+- JSON files
+- Organized data storage
+- Persistent problems
+- Persistent submissions
+- Persistent users/demo roles
+- Persistent test cases
+
+MOBILE:
+- React Native
+- Expo
+- Expo Go compatible
+- JavaScript or TypeScript
+- A Markdown rendering library compatible with Expo
+
+TESTING:
+- Python unittest or pytest
+- Judge tests
+- Comparator tests
+- API authorization tests
+- Demo checklist
+
+VERSION CONTROL:
+- Git
+- GitHub-ready repository structure
+
+==================================================
+3. APPLICATION ARCHITECTURE
+==================================================
+
+Build the application with the following architecture:
+
+A. Python backend
+B. Python judging engine
+C. JSON storage layer
+D. HTTP JSON API
+E. Bootstrap 5 web application
+F. React Native Expo mobile application
+G. Test suite
+H. Documentation
+
+The frontend must communicate with the backend using HTTP API requests.
+
+The mobile application must also communicate with the Python backend.
+
+Use a clear and maintainable folder structure.
+
+Separate:
+- API logic
+- Authentication and authorization
+- Problem management
+- Submission management
+- Judge execution
+- Output comparison
+- JSON storage
+- Web frontend
+- Mobile frontend
+- Tests
+
+==================================================
+4. ROLE SYSTEM
+==================================================
+
+Implement two roles:
+
+1. INSTRUCTOR
+2. STUDENT
+
+Provide a demo role-selection screen.
+
+The user should be able to select:
+
+- Enter as Instructor
+- Enter as Student
+
+The demo should be easy to run and demonstrate.
+
+Enforce role permissions on the backend, not only on the frontend.
+
+INSTRUCTOR PERMISSIONS:
+
+- Create problems.
+- Edit problems.
+- Delete problems with confirmation.
+- Create sample tests.
+- Create hidden tests.
+- View all problems.
+- View all submissions.
+- View student submission code.
+- View detailed test results.
+- Review submissions.
+- Access instructor dashboard.
+
+STUDENT PERMISSIONS:
+
+- View published problems.
+- Read problem statements.
+- View sample test cases.
+- Submit Python code.
+- View their own submissions.
+- View their own submission results.
+- View their own progress.
+
+Students must not be allowed to:
+
+- Create problems.
+- Edit problems.
+- Delete problems.
+- Access hidden test cases.
+- Access hidden expected outputs.
+- View other students' private submission details.
+
+Every unauthorized action must be rejected by the backend.
+
+==================================================
+5. PROBLEM MANAGEMENT
+==================================================
+
+Implement complete problem management.
+
+Each problem should support:
+
+- Problem ID
+- Title
+- Description
+- Markdown problem statement
+- Difficulty
+- Tags
+- Function name
+- Function signature
+- Constraints
+- Input description
+- Output description
+- Sample tests
+- Hidden tests
+- Time limit
+- Created timestamp
+- Updated timestamp
+- Published status
+
+Instructors should be able to create, edit, view, publish, unpublish, and delete problems.
+
+Create a proper problem editor UI.
+
+Validate all required fields.
+
+Provide clear validation messages.
+
+==================================================
+6. TEST CASE MANAGEMENT
+==================================================
+
+Support two test case types:
+
+A. Sample test cases
+B. Hidden test cases
+
+Test case fields:
+
+- Input arguments
+- Expected output
+- Description (optional)
+- Test type
+
+Allow instructors to:
+
+- Add test cases.
+- Edit test cases.
+- Delete test cases.
+- Add multiple test cases.
+- Validate test case JSON.
+- Save test cases.
+
+Students can see sample test cases only.
+
+Hidden tests and expected results must never be returned by student-facing API responses.
+
+Do not expose hidden tests through:
+- API responses
+- Frontend JavaScript
+- Browser page source
+- Submission result objects
+- Error messages
+- Debug messages
+
+==================================================
+7. PYTHON JUDGE ENGINE
+==================================================
+
+Build the actual working Python judge.
+
+Students submit Python function code.
+
+The judge must execute submitted functions against the problem's hidden test cases.
+
+The execution process must:
+
+1. Receive submission code.
+2. Receive the problem function name.
+3. Receive the test case arguments.
+4. Create a temporary execution directory.
+5. Generate the execution harness.
+6. Execute Python using subprocess.
+7. Capture standard output and standard error.
+8. Capture the function result.
+9. Compare actual and expected results.
+10. Apply time limits.
+11. Stop execution when the timeout is reached.
+12. Collect test results.
+13. Return a verdict.
+14. Clean up temporary files.
+
+The submitted code must be evaluated as a Python function.
+
+Example:
+
+Problem function:
+
+def two_sum(nums, target):
+    pass
+
+Student submission:
+
+def two_sum(nums, target):
+    for i in range(len(nums)):
+        for j in range(i + 1, len(nums)):
+            if nums[i] + nums[j] == target:
+                return [i, j]
+
+Test case:
+
+Arguments:
+[[2, 7, 11, 15], 9]
+
+Expected:
+[0, 1]
+
+The judge should execute the function and compare its result.
+
+Support:
+- Multiple test cases
+- Lists
+- Dictionaries
+- Strings
+- Integers
+- Floats
+- Booleans
+- None
+- Nested JSON values
+
+==================================================
+8. JUDGE VERDICTS
+==================================================
+
+Implement these verdicts:
+
+- Pending
+- Queued
+- Running
+- Accepted
+- Wrong Answer
+- Runtime Error
+- Syntax Error
+- Time Limit Exceeded
+- Internal Error
+
+VERDICT RULES:
+
+Accepted:
+All required test cases pass.
+
+Wrong Answer:
+The function executes successfully but the returned value does not match the expected result.
+
+Runtime Error:
+The submission crashes during execution.
+
+Syntax Error:
+The submitted Python code contains invalid syntax.
+
+Time Limit Exceeded:
+The program exceeds the configured time limit.
+
+Internal Error:
+The judge itself encounters an unexpected error.
+
+Display clear verdict badges.
+
+Show:
+- Verdict
+- Passed tests
+- Total tests
+- Execution time
+- Submission timestamp
+- Submission ID
+
+Do not expose hidden inputs or expected outputs to students.
+
+==================================================
+9. OUTPUT COMPARATOR
+==================================================
+
+Build a reusable output comparator.
+
+Support:
+
+- Integer comparison
+- String comparison
+- Boolean comparison
+- None comparison
+- List comparison
+- Dictionary comparison
+- Nested structures
+- Floating-point tolerance
+
+For floating-point comparison, support a configurable tolerance when required by the problem.
+
+Document comparison behavior.
+
+Do not incorrectly mark valid results as Wrong Answer because of insignificant floating-point differences.
+
+Ensure list ordering is preserved unless a problem explicitly defines order-insensitive comparison.
+
+==================================================
+10. EXECUTION SAFETY AND TIMEOUTS
+==================================================
+
+Implement execution timeouts.
+
+An infinite loop must not permanently hang the judge.
+
+The execution system must:
+
+- Use subprocess execution.
+- Apply a timeout.
+- Terminate timed-out processes.
+- Clean temporary directories.
+- Limit captured output where practical.
+- Handle crashes.
+- Handle invalid input.
+- Handle syntax errors.
+- Handle missing functions.
+- Handle execution exceptions.
+
+Use resource limits where supported by the operating system and Python standard library.
+
+IMPORTANT SECURITY LIMITATION:
+
+This PRD is for trusted classroom code executed on the instructor's own machine.
+
+This project is NOT a secure sandbox.
+
+Do not claim that subprocess or import restrictions make execution secure.
+
+Do not expose this judge to the public internet.
+
+Clearly document that student code may access files, networks, and system resources if it runs without proper operating-system isolation.
+
+==================================================
+11. SUBMISSION SYSTEM
+==================================================
+
+Create a complete submission system.
+
+Submission fields:
+
+- Submission ID
+- Student ID
+- Problem ID
+- Submitted code
+- Submission timestamp
+- Verdict
+- Execution duration
+- Passed test count
+- Total test count
+- Test result details
+- Error message, when applicable
+
+Implement the following workflow:
+
+Student opens problem
+        ↓
+Student writes Python code
+        ↓
+Student clicks Submit
+        ↓
+Backend validates submission
+        ↓
+Submission is saved
+        ↓
+Judge marks Queued
+        ↓
+Judge marks Running
+        ↓
+Code executes against tests
+        ↓
+Test results are collected
+        ↓
+Final verdict is saved
+        ↓
+Web and mobile display updated status
+
+Implement polling or Server-Sent Events if appropriate.
+
+The mobile application must update live submission statuses.
+
+Polling should occur every 1–2 seconds only while a submission is active.
+
+Stop polling after the submission reaches a final verdict.
+
+==================================================
+12. JSON STORAGE
+==================================================
+
+Use JSON file-based persistence as required by the PRD.
+
+Implement a storage layer that handles:
+
+- Problems
+- Users/demo roles
+- Submissions
+- Submission results
+- Student progress
+
+Requirements:
+
+- Data must persist after restarting the server.
+- Avoid corrupting JSON files during writes.
+- Use proper validation.
+- Handle missing files gracefully.
+- Create initial data when necessary.
+- Keep storage logic separate from API and judge logic.
+
+==================================================
+13. HTTP JSON API
+==================================================
+
+Build the API using Python standard library http.server.
+
+Create a well-structured API.
+
+Required API functionality:
+
+AUTH / DEMO ROLE:
+- Select demo role
+- Get current user
+- Get current role
+
+PROBLEMS:
+- List problems
+- Get problem details
+- Create problem
+- Update problem
+- Delete problem
+- Publish problem
+- Unpublish problem
+
+TEST CASES:
+- Manage sample test cases
+- Manage hidden test cases
+- Protect hidden test cases from students
+
+SUBMISSIONS:
+- Create submission
+- Get submission status
+- Get submission details
+- List current student's submissions
+- List submissions for instructor
+- Get submission results
+
+DASHBOARD:
+- Instructor dashboard statistics
+- Student dashboard statistics
+- Student problem progress
+
+Implement:
+
+- JSON request parsing
+- JSON responses
+- Proper HTTP status codes
+- Input validation
+- Error handling
+- Role authorization
+- CORS only if required for the development setup
+
+Do not return hidden test data to student endpoints.
+
+Document every API endpoint.
+
+==================================================
+14. WEB FRONTEND
+==================================================
+
+Build a complete responsive Bootstrap 5 web application.
+
+Use:
+- HTML
+- CSS
+- Vanilla JavaScript
+- Bootstrap 5
+- Fetch API
+
+Create a professional educational coding-platform UI.
+
+The design should be:
+- Clean
+- Modern
+- Professional
+- Responsive
+- Easy to navigate
+- Suitable for a college project demonstration
+
+Do not create an empty dashboard or decorative-only interface.
+
+All buttons and forms must work.
+
+Create the following screens.
+
+SCREEN 1: ROLE SELECTION
+
+- CodeJudge logo/title
+- Instructor card
+- Student card
+- Role selection
+- Demo instructions
+
+SCREEN 2: STUDENT DASHBOARD
+
+- Welcome section
+- Total problems
+- Solved problems
+- Attempted problems
+- Progress
+- Recent submissions
+- Problem list
+
+SCREEN 3: PROBLEM LIST
+
+- Problem title
+- Difficulty
+- Tags
+- Solved status
+- Search
+- Filtering
+- Open problem button
+
+SCREEN 4: PROBLEM VIEW
+
+- Problem statement
+- Markdown rendering
+- Difficulty
+- Tags
+- Constraints
+- Function signature
+- Sample tests
+- Code editor
+- Submit button
+
+SCREEN 5: CODE EDITOR
+
+Provide a usable code editor with:
+
+- Python syntax-friendly editing
+- Clear code area
+- Proper indentation support
+- Starter code
+- Reset code button
+- Submit button
+- Submission status
+
+If a third-party editor is used, make sure it is compatible with the PRD stack and does not require changing the backend architecture.
+
+SCREEN 6: RESULT PANEL
+
+Show:
+
+- Submission status
+- Verdict
+- Passed tests
+- Total tests
+- Execution time
+- Submission timestamp
+- Error details where appropriate
+
+Do not show hidden test inputs or expected outputs to students.
+
+SCREEN 7: MY SUBMISSIONS
+
+- Submission history
+- Problem name
+- Date
+- Verdict
+- Passed tests
+- View submission details
+
+SCREEN 8: INSTRUCTOR DASHBOARD
+
+Show:
+
+- Total problems
+- Total students/demo users
+- Total submissions
+- Accepted submissions
+- Recent activity
+- Problem statistics
+
+SCREEN 9: INSTRUCTOR PROBLEM MANAGEMENT
+
+- Problem table
+- Create problem
+- Edit problem
+- Delete problem
+- Publish/unpublish
+- View problem details
+
+SCREEN 10: PROBLEM CREATION/EDITOR
+
+- Title
+- Description
+- Markdown
+- Difficulty
+- Tags
+- Function name
+- Constraints
+- Time limit
+- Sample tests
+- Hidden tests
+- Save
+- Publish
+
+SCREEN 11: INSTRUCTOR SUBMISSIONS
+
+- All submissions
+- Student filter
+- Problem filter
+- Verdict filter
+- View submitted code
+- View detailed test results
+
+==================================================
+15. FRONTEND USER EXPERIENCE
+==================================================
+
+Ensure:
+
+- Responsive layout
+- Desktop and phone-width support
+- Mobile-friendly navigation
+- Semantic HTML
+- Associated form labels
+- Keyboard navigation
+- Visible focus states
+- Accessible dialogs
+- Clear status announcements
+- Good contrast
+- WCAG 2.2 AA target for text and controls
+- Do not rely on color alone for verdicts
+- Loading states
+- Empty states
+- Error states
+- Toast notifications
+- Inline validation
+- Confirmation before destructive actions
+
+Use clear verdict messages such as:
+
+"Wrong Answer on test 3 of 8."
+
+Do not reveal hidden test inputs.
+
+==================================================
+16. MOBILE APPLICATION – REACT NATIVE + EXPO GO
+==================================================
+
+Build the extended mobile companion according to the PRD.
+
+The mobile app is a problem and test result viewer.
+
+Do not silently expand it into a complete mobile coding platform.
+
+Implement:
+
+SCREEN 1: MOBILE PROBLEM LIST
+
+- List contest/programming problems
+- Problem titles
+- Difficulty
+- Status badges
+- Pull-to-refresh
+- Open problem
+
+SCREEN 2: MOBILE PROBLEM DETAIL
+
+- Render Markdown
+- Display problem statement
+- Display sample information permitted to students
+- Display submission status
+- Display result information
+
+SCREEN 3: MOBILE RESULTS VIEWER
+
+- Submission status
+- Accepted/failure badges
+- Passed test count
+- Total test count
+- Execution time
+- Per-test pass/fail indicators, where permitted
+- Live status updates
+
+MOBILE REQUIREMENTS:
+
+- React Native
+- Expo
+- Expo Go compatibility
+- Markdown rendering
+- Status badges
+- Swipe navigation between problems where practical
+- Pull-to-refresh
+- Live result polling
+- Large touch targets
+- Readable Markdown typography
+- Clear loading states
+
+The server address must be configurable.
+
+Do not hardcode localhost in a way that prevents a phone from accessing the development computer.
+
+Document how to configure the computer's LAN IP address and connect a phone using the same Wi-Fi network.
+
+Stop live polling when the submission is complete.
+
+==================================================
+17. SAMPLE DATA
+==================================================
+
+Create useful initial sample data.
+
+Include at least 8 programming problems with different difficulty levels.
+
+For every problem provide:
+
+- Title
+- Problem statement
+- Function name
+- Starter code
+- Constraints
+- Sample tests
+- Hidden tests
+
+Include problems such as:
+
+1. Two Sum
+2. Reverse String
+3. Palindrome Check
+4. Factorial
+5. Maximum Number in List
+6. Fibonacci
+7. Valid Parentheses
+8. Binary Search
+
+Create realistic test cases.
+
+Include:
+- Normal cases
+- Edge cases
+- Empty input cases where appropriate
+- Boundary values
+
+Create sample submissions demonstrating:
+
+- Accepted
+- Wrong Answer
+- Runtime Error
+- Syntax Error
+- Time Limit Exceeded
+
+Do not expose hidden test data in student-facing UI or APIs.
+
+==================================================
+18. TESTING
+==================================================
+
+Write real automated tests.
+
+JUDGE TESTS:
+
+- Correct solution produces Accepted.
+- Incorrect solution produces Wrong Answer.
+- Runtime exception produces Runtime Error.
+- Syntax error produces Syntax Error.
+- Infinite loop produces Time Limit Exceeded.
+- Multiple test cases are handled.
+- Function missing is handled.
+- Nested JSON values compare correctly.
+- Floating-point tolerance works.
+- Temporary files are cleaned up.
+
+API TESTS:
+
+- Student can list published problems.
+- Student can read problem details.
+- Student can submit code.
+- Student can read their own submission.
+- Student cannot create a problem.
+- Student cannot edit a problem.
+- Student cannot delete a problem.
+- Student cannot read hidden tests.
+- Student cannot read another student's protected submission.
+- Instructor can create problems.
+- Instructor can edit problems.
+- Instructor can access submission review.
+- Unauthorized actions are rejected.
+
+FRONTEND TESTING:
+
+Test or provide a scripted checklist for:
+
+- Role selection
+- Student problem list
+- Opening a problem
+- Submitting code
+- Displaying verdicts
+- Submission history
+- Instructor problem creation
+- Editing test cases
+- Submission review
+- Responsive layout
+
+MOBILE CHECKLIST:
+
+- App launches in Expo Go.
+- Problems load from server.
+- Markdown renders.
+- Results load.
+- Status badges update.
+- Pull-to-refresh works.
+- Swipe navigation works where implemented.
+- Server address can be changed.
+- Phone can connect to the backend over LAN.
+
+Do not claim tests pass unless they have actually been executed.
+
+==================================================
+19. PROJECT DIRECTORY
+==================================================
+
+Create a clean project structure similar to:
+
+CodeJudge-Engine/
+│
+├── backend/
+│   ├── server.py
+│   ├── api/
+│   ├── judge/
+│   ├── comparator/
+│   ├── storage/
+│   ├── auth/
+│   ├── models/
+│   ├── utils/
+│   ├── data/
+│   └── tests/
+│
+├── web/
+│   ├── index.html
+│   ├── pages/
+│   ├── css/
+│   ├── js/
+│   └── assets/
+│
+├── mobile/
+│   ├── App.js
+│   ├── screens/
+│   ├── components/
+│   ├── services/
+│   └── hooks/
+│
+├── docs/
+│   ├── architecture.md
+│   ├── api.md
+│   ├── judge-contract.md
+│   ├── security-limitations.md
+│   └── demo-checklist.md
+│
+├── scripts/
+│
+├── README.md
+├── requirements.txt
+├── .gitignore
+└── LICENSE
+
+You may improve the structure when needed, but keep it understandable and maintainable.
+
+==================================================
+20. DOCUMENTATION
+==================================================
+
+Create a complete README.md containing:
+
+- Project overview
+- Problem statement
+- Features
+- Technologies used
+- Architecture
+- Folder structure
+- Installation
+- Backend setup
+- Backend run command
+- Web application setup
+- Mobile application setup
+- Expo Go instructions
+- API documentation
+- Judge execution contract
+- Verdict definitions
+- JSON data structure
+- Testing instructions
+- Demo instructions
+- Sample accounts/roles
+- Screenshots section
+- Known limitations
+- Security warnings
+- Troubleshooting
+
+Also create:
+
+- API documentation
+- Judge contract documentation
+- Test evidence
+- Demo checklist
+- Security limitation documentation
+
+==================================================
+21. RUNNING THE PROJECT
+==================================================
+
+The application must be easy for an intermediate student to run.
+
+Provide simple commands.
+
+Example:
+
+Backend:
+python backend/server.py
+
+Web:
+Open the documented frontend URL or serve the web folder using the documented method.
+
+Mobile:
+cd mobile
+npx expo start
+
+Explain how to install all dependencies.
+
+Provide a single convenient startup method where practical.
+
+Ensure that the project runs locally without requiring paid services or external API keys.
+
+==================================================
+22. DEVELOPMENT ORDER
+==================================================
+
+Implement the project in the following order:
+
+PHASE 1:
+- Project structure
+- JSON storage
+- Sample data
+- Python judge
+- Comparator
+- Judge tests
+
+PHASE 2:
+- Python HTTP server
+- JSON API
+- Role handling
+- Authorization
+- API tests
+
+PHASE 3:
+- Bootstrap frontend
+- Role selection
+- Student dashboard
+- Problem list
+- Problem details
+- Code editor
+- Submission workflow
+- Results
+- Submission history
+
+PHASE 4:
+- Instructor dashboard
+- Problem management
+- Sample and hidden test editor
+- Submission review
+
+PHASE 5:
+- React Native Expo app
+- Problem list
+- Markdown viewer
+- Result viewer
+- Live status updates
+- Swipe/pull gestures
+- Configurable server address
+
+PHASE 6:
+- Full integration testing
+- Security checks
+- Responsive UI
+- Bug fixes
+
+PHASE 7:
+- Documentation
+- Demo checklist
+- Test evidence
+- GitHub-ready project
+
+==================================================
+23. IMPLEMENTATION RULES
+==================================================
+
+Follow these rules throughout development:
+
+1. Build actual working functionality.
+2. Do not create empty screens.
+3. Do not create fake buttons.
+4. Every button must perform its intended action.
+5. Do not hardcode fake submission results.
+6. The judge must actually execute submitted Python code.
+7. The frontend must communicate with the backend.
+8. The mobile app must communicate with the backend.
+9. Persist data using JSON.
+10. Validate user inputs.
+11. Implement backend authorization.
+12. Protect hidden tests.
+13. Handle execution timeouts.
+14. Clean up temporary files.
+15. Handle errors properly.
+16. Keep the code readable.
+17. Use comments for complex logic.
+18. Follow the PRD stack.
+19. Avoid unnecessary features outside the PRD.
+20. Do not stop after creating the project structure.
+21. Do not stop after completing the backend.
+22. Do not stop after creating the frontend mockup.
+23. Continue until the complete application is implemented.
+24. Run tests and fix failures.
+25. Never claim something works unless you have verified it.
+
+==================================================
+24. FINAL ACCEPTANCE CRITERIA
+==================================================
+
+The project is complete only when:
+
+[ ] Instructor can create a problem.
+[ ] Instructor can add sample test cases.
+[ ] Instructor can add hidden test cases.
+[ ] Student can browse problems.
+[ ] Student can read problem statements.
+[ ] Student can write Python code.
+[ ] Student can submit code.
+[ ] Backend actually executes submitted functions.
+[ ] Hidden test cases are used during grading.
+[ ] Hidden test cases are never exposed to students.
+[ ] Correct code receives Accepted.
+[ ] Incorrect code receives Wrong Answer.
+[ ] Runtime exceptions receive Runtime Error.
+[ ] Syntax errors receive Syntax Error.
+[ ] Infinite loops are stopped by timeouts.
+[ ] Submission data is stored persistently.
+[ ] Student submission history works.
+[ ] Instructor submission review works.
+[ ] Backend role checks work.
+[ ] Unauthorized requests are rejected.
+[ ] Web UI works on laptop and phone-width screens.
+[ ] Mobile application runs in Expo Go.
+[ ] Mobile Markdown rendering works.
+[ ] Mobile result badges work.
+[ ] Live status updates work.
+[ ] Pull-to-refresh works.
+[ ] Server address can be changed.
+[ ] Tests are included and executed.
+[ ] README is complete.
+[ ] Demo checklist is complete.
+[ ] Security limitations are documented.
+
+==================================================
+25. FINAL OUTPUT
+==================================================
+
+When implementation is complete, provide:
+
+1. Complete project source code.
+2. Backend.
+3. Judge engine.
+4. Comparator.
+5. JSON storage.
+6. API.
+7. Bootstrap web frontend.
+8. Instructor dashboard.
+9. Student dashboard.
+10. Problem editor.
+11. Code submission editor.
+12. Result panel.
+13. Submission history.
+14. React Native Expo mobile application.
+15. Sample problems and test cases.
+16. Automated tests.
+17. Test results.
+18. README.
+19. API documentation.
+20. Judge documentation.
+21. Security limitations documentation.
+22. Demo checklist.
+23. GitHub repository setup instructions.
+24. Commands to run the entire project.
+25. Screenshots or demonstration evidence, if supported.
+
+If you have access to a coding workspace, create the files directly in it.
+
+If a coding workspace is unavailable, provide the complete source code file by file, without omitting important files.
+
+Do not respond with only a plan.
+
+Do not ask me to approve each phase.
+
+Start implementation immediately and continue until the complete PRD-aligned project is finished.
+
+At the end, give a clear report of:
+
+- What has been implemented.
+- Project folder structure.
+- How to run backend.
+- How to run web frontend.
+- How to run mobile app.
+- How to run tests.
+- Which tests passed and failed.
+- Known limitations.
+- Remaining tasks, if any.
+
+Do not falsely mark incomplete features as complete.

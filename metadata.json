@@ -1,0 +1,6 @@
+{
+  "name": "CodeJudge Engine",
+  "description": "Lightweight online coding judge system with Python execution engine, Bootstrap 5 web interface, and Expo mobile companion.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

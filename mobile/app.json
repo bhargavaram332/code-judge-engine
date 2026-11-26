@@ -1,0 +1,16 @@
+{
+  "expo": {
+    "name": "CodeJudge Companion",
+    "slug": "codejudge-companion",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "usesCleartextTraffic": true
+    }
+  }
+}
