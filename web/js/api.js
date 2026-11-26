@@ -30,7 +30,20 @@
     return { token: memoryToken, user: memoryUser };
   }
 
+  function getApiBase() {
+    if (typeof global.CODEJUDGE_API_BASE === "string" && global.CODEJUDGE_API_BASE.trim()) {
+      return global.CODEJUDGE_API_BASE.trim().replace(/\/+$/, "");
+    }
+    const meta = document.querySelector('meta[name="codejudge-api-base"]');
+    if (meta && meta.content && meta.content.trim()) {
+      return meta.content.trim().replace(/\/+$/, "");
+    }
+    return "";
+  }
+
   async function request(method, path, body = null) {
+    const cleanPath = path.startsWith("/") ? path : `/${path}`;
+    const url = `${getApiBase()}${cleanPath}`;
     const headers = { "Content-Type": "application/json" };
     if (memoryToken) {
       headers["Authorization"] = `Bearer ${memoryToken}`;
@@ -41,18 +54,35 @@
       opts.body = JSON.stringify(body);
     }
 
-    const resp = await fetch(path, opts);
-    let data = {};
+    let resp;
     try {
-      data = await resp.json();
-    } catch {
-      data = {};
+      resp = await fetch(url, opts);
+    } catch (networkErr) {
+      const err = new Error(
+        `Network error while requesting ${method} ${cleanPath}: ${networkErr.message || "Unable to reach server"}`
+      );
+      err.status = 0;
+      err.method = method;
+      err.url = cleanPath;
+      throw err;
+    }
+
+    const rawText = await resp.text();
+    let data = {};
+    if (rawText) {
+      try {
+        data = JSON.parse(rawText);
+      } catch {
+        data = {};
+      }
     }
 
     if (!resp.ok) {
-      const msg = data.error || `Request failed with status ${resp.status}`;
+      const msg = data.error || `${method} ${cleanPath} failed with status ${resp.status}`;
       const err = new Error(msg);
       err.status = resp.status;
+      err.method = method;
+      err.url = cleanPath;
       err.data = data;
       throw err;
     }
@@ -62,6 +92,7 @@
   global.CodeJudgeApi = {
     getSession,
     setSession,
+    healthCheck: () => request("GET", "/api/health"),
     getRoles: () => request("GET", "/api/auth/roles"),
     selectRole: async (role, userId = null) => {
       const data = await request("POST", "/api/auth/select-role", {

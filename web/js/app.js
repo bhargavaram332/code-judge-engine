@@ -162,14 +162,59 @@
         await renderRoleSelect(root);
         ui.showToast("Session expired. Please choose a demo role.", "warning");
       } else {
+        const endpointLabel = err && err.url ? `${err.method || "GET"} ${err.url}` : "";
+        const statusLabel = err && err.status ? `HTTP ${err.status}` : "";
+        const detailLine = [endpointLabel, statusLabel].filter(Boolean).join(" · ");
         root.innerHTML = `
-          <div class="cj-panel p-4 text-center">
-            <h1 class="h5 text-danger mb-2">Unable to load view</h1>
-            <p class="text-secondary mb-3">${escapeHtml(err.message || "Unexpected error")}</p>
-            <button type="button" class="btn btn-cj-primary" id="retryNavBtn">Retry</button>
+          <div class="cj-panel p-4 text-center mx-auto" style="max-width: 560px;">
+            <h1 class="h5 text-danger fw-bold mb-2">Unable to load view</h1>
+            <p class="text-secondary mb-2">${escapeHtml(err.message || "Unexpected error")}</p>
+            ${
+              detailLine
+                ? `<p class="small font-mono text-secondary mb-3">${escapeHtml(detailLine)}</p>`
+                : ""
+            }
+            <div id="apiHealthCheckResult" class="small mb-3 d-none"></div>
+            <div class="d-flex justify-content-center gap-2 flex-wrap">
+              <button type="button" class="btn btn-cj-primary btn-touch" id="retryNavBtn">Retry</button>
+              <button type="button" class="btn btn-outline-secondary btn-touch" id="checkHealthBtn">Check API Status</button>
+            </div>
           </div>
         `;
-        document.getElementById("retryNavBtn")?.addEventListener("click", () => navigate(view));
+
+        const retryBtn = document.getElementById("retryNavBtn");
+        retryBtn?.addEventListener("click", async () => {
+          retryBtn.disabled = true;
+          retryBtn.innerHTML =
+            '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Retrying...';
+          if (!state.user && view === "role-select") {
+            await restoreSessionOrRoleSelect();
+          } else {
+            await navigate(view);
+          }
+        });
+
+        const healthBtn = document.getElementById("checkHealthBtn");
+        const healthOut = document.getElementById("apiHealthCheckResult");
+        healthBtn?.addEventListener("click", async () => {
+          healthBtn.disabled = true;
+          try {
+            const res = await api.healthCheck();
+            if (healthOut) {
+              healthOut.className = "small text-success fw-semibold mb-3";
+              healthOut.textContent = `Backend reachable: ${res.service || "CodeJudge Engine"} (${res.status})`;
+              healthOut.classList.remove("d-none");
+            }
+          } catch (hErr) {
+            if (healthOut) {
+              healthOut.className = "small text-danger font-mono mb-3";
+              healthOut.textContent = hErr.message || "Health check failed";
+              healthOut.classList.remove("d-none");
+            }
+          } finally {
+            healthBtn.disabled = false;
+          }
+        });
       }
     }
   }
@@ -1859,47 +1904,59 @@
   // =========================================================================
   // BOOTSTRAP INITIALIZATION
   // =========================================================================
-  async function init() {
-    document.getElementById("brandHomeLink")?.addEventListener("click", (e) => {
-      e.preventDefault();
-      if (!state.user) {
-        navigate("role-select");
-      } else if (state.user.role === "INSTRUCTOR") {
-        navigate("instructor-dashboard");
-      } else {
-        navigate("student-dashboard");
-      }
-    });
-
-    document.getElementById("confirmDeleteBtn")?.addEventListener("click", async () => {
-      const pid = state.pendingDeleteProblem;
-      if (!pid) return;
-      try {
-        await api.deleteProblem(pid);
-        state.pendingDeleteProblem = null;
-        const modalEl = document.getElementById("confirmDeleteModal");
-        global.bootstrap.Modal.getInstance(modalEl)?.hide();
-        ui.showToast("Problem deleted.", "success");
-        navigate("instructor-problems");
-      } catch (err) {
-        ui.showToast(err.message, "danger");
-      }
-    });
-
+  async function restoreSessionOrRoleSelect() {
     const session = api.getSession();
     if (session.token) {
       try {
         const me = await api.getMe();
         state.user = me.user;
-        navigate(
+        await navigate(
           me.user.role === "INSTRUCTOR" ? "instructor-dashboard" : "student-dashboard"
         );
         return;
-      } catch {
-        api.setSession("", null);
+      } catch (err) {
+        if (err && err.status === 401) {
+          api.setSession("", null);
+        } else {
+          api.setSession("", null);
+        }
       }
     }
-    navigate("role-select");
+    await navigate("role-select");
+  }
+
+  let initialized = false;
+  async function init() {
+    if (!initialized) {
+      initialized = true;
+      document.getElementById("brandHomeLink")?.addEventListener("click", (e) => {
+        e.preventDefault();
+        if (!state.user) {
+          navigate("role-select");
+        } else if (state.user.role === "INSTRUCTOR") {
+          navigate("instructor-dashboard");
+        } else {
+          navigate("student-dashboard");
+        }
+      });
+
+      document.getElementById("confirmDeleteBtn")?.addEventListener("click", async () => {
+        const pid = state.pendingDeleteProblem;
+        if (!pid) return;
+        try {
+          await api.deleteProblem(pid);
+          state.pendingDeleteProblem = null;
+          const modalEl = document.getElementById("confirmDeleteModal");
+          global.bootstrap.Modal.getInstance(modalEl)?.hide();
+          ui.showToast("Problem deleted.", "success");
+          navigate("instructor-problems");
+        } catch (err) {
+          ui.showToast(err.message, "danger");
+        }
+      });
+    }
+
+    await restoreSessionOrRoleSelect();
   }
 
   document.addEventListener("DOMContentLoaded", init);

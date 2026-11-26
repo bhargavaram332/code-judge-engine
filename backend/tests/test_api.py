@@ -225,6 +225,53 @@ class TestCodeJudgeApi(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertTrue(del_resp["deleted"])
 
+    def test_vercel_rewrite_normalization_and_handler(self):
+        from http.server import ThreadingHTTPServer
+        from api.index import handler as vercel_handler, normalize_vercel_path
+
+        self.assertEqual(
+            normalize_vercel_path("/api/index?__cj_path=auth/roles"),
+            ("/api/auth/roles", ""),
+        )
+        self.assertEqual(
+            normalize_vercel_path("/api/index?__cj_path=problems&difficulty=Easy"),
+            ("/api/problems", "difficulty=Easy"),
+        )
+        self.assertEqual(
+            normalize_vercel_path("/api/auth/roles"),
+            ("/api/auth/roles", ""),
+        )
+        self.assertEqual(
+            normalize_vercel_path("/api"),
+            ("/api/health", ""),
+        )
+
+        srv = ThreadingHTTPServer(("127.0.0.1", 0), vercel_handler)
+        port = srv.server_address[1]
+        t = threading.Thread(target=srv.serve_forever, daemon=True)
+        t.start()
+        try:
+            with urlopen(f"http://127.0.0.1:{port}/api/index?__cj_path=auth/roles", timeout=5) as resp:
+                self.assertEqual(resp.status, 200)
+                data = json.loads(resp.read().decode("utf-8"))
+                self.assertGreaterEqual(len(data["users"]), 3)
+        finally:
+            srv.shutdown()
+            srv.server_close()
+
+    def test_stateless_signed_token_across_cold_storage_instances(self):
+        from backend.auth.auth_manager import AuthManager
+        from backend.storage.json_store import JsonStorage
+
+        secret = b"test_shared_deployment_secret_32b"
+        with tempfile.TemporaryDirectory() as d1, tempfile.TemporaryDirectory() as d2:
+            auth1 = AuthManager(JsonStorage(d1), secret=secret)
+            auth2 = AuthManager(JsonStorage(d2), secret=secret)
+            login = auth1.select_role("STUDENT", "stud_1")
+            user = auth2.authenticate({"Authorization": f"Bearer {login['token']}"})
+            self.assertEqual(user["id"], "stud_1")
+            self.assertEqual(user["role"], "STUDENT")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -5,7 +5,15 @@
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": "/api/index.py"
+      "destination": "/api/index?__cj_path=$1"
+    },
+    {
+      "source": "/api",
+      "destination": "/api/index?__cj_path=health"
+    },
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
     }
   ]
 }
